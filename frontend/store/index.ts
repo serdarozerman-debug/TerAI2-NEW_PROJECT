@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit'
-import userReducer from './slices/userSlice'
-import sessionReducer from './slices/sessionSlice'
-import analysisReducer from './slices/analysisSlice'
+import userReducer, { UserState } from './slices/userSlice'
+import sessionReducer, { SessionState } from './slices/sessionSlice'
+import analysisReducer, { AnalysisState } from './slices/analysisSlice'
 
 export const store = configureStore({
   reducer: {
@@ -11,5 +11,12 @@ export const store = configureStore({
   },
 })
 
-export type RootState = ReturnType<typeof store.getState>
+export type RootState = {
+  user: UserState
+  session: SessionState
+  analysis: AnalysisState
+}
 export type AppDispatch = typeof store.dispatch
+
+// Re-export state types for components
+export type { UserState, SessionState, AnalysisState }

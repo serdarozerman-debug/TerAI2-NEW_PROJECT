@@ -385,18 +385,8 @@ jobs:
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
         run: |
           if [ -n "$SLACK_WEBHOOK" ]; then
-            curl -X POST $SLACK_WEBHOOK \
+            PAYLOAD='{"text": "TerAI2 Deployment Failed", "blocks": [{"type": "section", "text": {"type": "mrkdwn", "text": "*TerAI2 CI/CD Pipeline Failed*\n\nBranch: ${{ github.ref }}\nCommit: ${{ github.sha }}\nAuthor: ${{ github.actor }}\n\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Workflow>"}}]}'
+            curl -X POST "$SLACK_WEBHOOK" \
               -H 'Content-Type: application/json' \
-              -d "{
-                \"text\": \"TerAI2 Deployment Failed\",
-                \"blocks\": [
-                  {
-                    \"type\": \"section\",
-                    \"text\": {
-                      \"type\": \"mrkdwn\",
-                      \"text\": \"*TerAI2 CI/CD Pipeline Failed*\n\nBranch: ${{ github.ref }}\nCommit: ${{ github.sha }}\nAuthor: ${{ github.actor }}\n\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Workflow>"
-                    }
-                  }
-                ]
-              }"
+              -d "$PAYLOAD"
           fi
