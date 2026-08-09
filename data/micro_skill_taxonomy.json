@@ -1,0 +1,553 @@
+{
+  "skills": [
+    {
+      "id": "open_ended_question",
+      "name": "Open-Ended Question",
+      "definition": "Question inviting elaboration, not yes/no",
+      "approaches": ["all"],
+      "pattern_keywords": ["what", "how", "tell", "describe", "explain", "experience"],
+      "anti_patterns": ["didn't", "haven't", "isn't"],
+      "nlp_features": {
+        "question_mark": true,
+        "question_word": true,
+        "wh_starter": true
+      },
+      "examples": [
+        "What was that experience like for you?",
+        "How did that make you feel?",
+        "Tell me more about that"
+      ]
+    },
+    {
+      "id": "closed_question",
+      "name": "Closed Question",
+      "definition": "Yes/no or specific fact question",
+      "approaches": ["all"],
+      "pattern_keywords": ["did", "have", "are", "were", "is"],
+      "anti_patterns": ["what", "how", "why"],
+      "nlp_features": {
+        "question_mark": true,
+        "yes_no_question": true
+      },
+      "examples": [
+        "Did you sleep well?",
+        "Have you talked to them?",
+        "Is that still bothering you?"
+      ]
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "definition": "Mirror back student's emotions/content",
+      "approaches": ["humanistic", "psychodynamic", "all"],
+      "pattern_keywords": ["sounds", "seems", "hear", "understand", "recognize"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "It sounds like you're feeling overwhelmed",
+        "I hear that this has been difficult for you"
+      ]
+    },
+    {
+      "id": "empathic_reflection",
+      "name": "Empathic Reflection",
+      "definition": "Mirror emotions with warmth and understanding",
+      "approaches": ["humanistic"],
+      "pattern_keywords": ["must", "really", "painful", "difficult", "hard", "challenging"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "That sounds really painful",
+        "It must be hard to feel so alone"
+      ]
+    },
+    {
+      "id": "paraphrasing",
+      "name": "Paraphrasing",
+      "definition": "Restate in slightly different words",
+      "approaches": ["all"],
+      "pattern_keywords": ["so", "mean", "saying", "understand", "is that"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "So what you're saying is that concentration is challenging right now",
+        "In other words, you feel stuck"
+      ]
+    },
+    {
+      "id": "summarizing",
+      "name": "Summarizing",
+      "definition": "Condense multiple points",
+      "approaches": ["all"],
+      "pattern_keywords": ["discussed", "covered", "explored", "talked", "mentioned", "so far"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "So far we've discussed your anxiety, sleep patterns, and family dynamics",
+        "Let me summarize what you've shared"
+      ]
+    },
+    {
+      "id": "validating",
+      "name": "Validating",
+      "definition": "Affirm student's experience as understandable",
+      "approaches": ["humanistic"],
+      "pattern_keywords": ["makes sense", "understandable", "valid", "reasonable", "natural"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "It makes sense you'd feel that way",
+        "Your reaction is completely understandable"
+      ]
+    },
+    {
+      "id": "challenging",
+      "name": "Challenging",
+      "definition": "Gently confront inconsistency or avoidance",
+      "approaches": ["all"],
+      "pattern_keywords": ["notice", "haven't mentioned", "contradiction", "seems", "inconsistent"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "I notice you haven't mentioned your family—tell me about that",
+        "I'm hearing something different from what you said earlier"
+      ]
+    },
+    {
+      "id": "behavioral_activation",
+      "name": "Behavioral Activation",
+      "definition": "Encourage small, concrete actions",
+      "approaches": ["bdt"],
+      "pattern_keywords": ["try", "do", "action", "week", "day", "activity", "start", "attempt"],
+      "anti_patterns": ["think", "feel", "understand"],
+      "nlp_features": {
+        "imperative_mood": true,
+        "time_reference": true
+      },
+      "examples": [
+        "This week, try going for a 10-minute walk",
+        "Let's start with one small action today"
+      ]
+    },
+    {
+      "id": "grounding_technique",
+      "name": "Grounding Technique",
+      "definition": "Anchor to present moment (5 senses)",
+      "approaches": ["bdt", "emdr"],
+      "pattern_keywords": ["see", "hear", "feel", "touch", "smell", "present", "now", "senses"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "Name 5 things you see right now",
+        "What sounds do you hear around you?"
+      ]
+    },
+    {
+      "id": "emotion_labeling",
+      "name": "Emotion Labeling",
+      "definition": "Name specific emotion precisely",
+      "approaches": ["bdt"],
+      "pattern_keywords": ["frustrated", "anxious", "sad", "angry", "shame", "guilt"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "That sounds like frustration, not anger",
+        "It seems more like disappointment than fear"
+      ]
+    },
+    {
+      "id": "thought_record",
+      "name": "Thought Record",
+      "definition": "Identify thought → emotion → behavior chain",
+      "approaches": ["bdt"],
+      "pattern_keywords": ["thought", "belief", "think", "emotion", "behavior", "consequence"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "What thought came before that feeling?",
+        "Let's trace the chain: what you thought, felt, and then did"
+      ]
+    },
+    {
+      "id": "exposure_planning",
+      "name": "Exposure Planning",
+      "definition": "Design gradual approach to feared situation",
+      "approaches": ["bdt"],
+      "pattern_keywords": ["ladder", "steps", "gradually", "practice", "approach", "exposure"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "Let's make a ladder of steps to re-entering social situations",
+        "We can practice these skills step by step"
+      ]
+    },
+    {
+      "id": "distress_tolerance",
+      "name": "Distress Tolerance",
+      "definition": "Teach crisis survival skills without changing emotion",
+      "approaches": ["bdt", "emdr"],
+      "pattern_keywords": ["get through", "survive", "cope", "manage", "tolerate", "endure"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "What can you do right now to get through this?",
+        "Let's build skills to manage these intense moments"
+      ]
+    },
+    {
+      "id": "resource_identification",
+      "name": "Resource Identification",
+      "definition": "Discover internal/external strengths",
+      "approaches": ["emdr", "humanistic"],
+      "pattern_keywords": ["strength", "help", "support", "strength", "safe", "resource"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "What helps you feel safe?",
+        "Who or what has been a source of strength for you?"
+      ]
+    },
+    {
+      "id": "safety_building",
+      "name": "Safety Building",
+      "definition": "Create sense of safety before processing",
+      "approaches": ["emdr"],
+      "pattern_keywords": ["safe", "place", "secure", "protect", "resource"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "Let's establish your safe place first",
+        "I want to make sure you have resources before we go deeper"
+      ]
+    },
+    {
+      "id": "free_association",
+      "name": "Free Association",
+      "definition": "Invite unstructured exploration",
+      "approaches": ["psychodynamic"],
+      "pattern_keywords": ["say", "comes", "mind", "filter", "anything", "flow"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "Say whatever comes to mind, no filter",
+        "Let's just see where your thoughts go"
+      ]
+    },
+    {
+      "id": "transference_naming",
+      "name": "Transference Naming",
+      "definition": "Point out student's projected feelings on therapist",
+      "approaches": ["psychodynamic"],
+      "pattern_keywords": ["notice", "might", "feel", "toward", "me", "like you do"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "I notice you might be feeling toward me like you do toward your father",
+        "Your reactions to me seem similar to how you react to authority"
+      ]
+    },
+    {
+      "id": "defense_mechanism",
+      "name": "Defense Mechanism",
+      "definition": "Name unconscious protective strategy",
+      "approaches": ["psychodynamic"],
+      "pattern_keywords": ["minimize", "deny", "avoid", "protect", "defend"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "It sounds like you're minimizing how much that hurt",
+        "I notice a pattern of deflecting when things get vulnerable"
+      ]
+    },
+    {
+      "id": "early_pattern",
+      "name": "Early Pattern",
+      "definition": "Link current issue to childhood theme",
+      "approaches": ["psychodynamic"],
+      "pattern_keywords": ["reminds", "childhood", "mother", "father", "parent", "early"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "This reminds me of what you said about your mother",
+        "There's a pattern here that goes back to your childhood"
+      ]
+    },
+    {
+      "id": "resistance_exploration",
+      "name": "Resistance Exploration",
+      "definition": "Investigate what the student avoids",
+      "approaches": ["psychodynamic"],
+      "pattern_keywords": ["notice", "avoid", "change", "resist", "scared", "edge"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "I notice you change the subject when we get close to this—what's scary?",
+        "Let's explore what you're resisting here"
+      ]
+    },
+    {
+      "id": "dream_work",
+      "name": "Dream Work",
+      "definition": "Explore symbolic meanings in dreams",
+      "approaches": ["psychodynamic"],
+      "pattern_keywords": ["dream", "symbol", "represent", "mean", "imagery"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "What does the water represent to you?",
+        "In your dream, what do you think that figure symbolizes?"
+      ]
+    },
+    {
+      "id": "unconscious_process",
+      "name": "Unconscious Process",
+      "definition": "Highlight non-conscious patterns",
+      "approaches": ["psychodynamic"],
+      "pattern_keywords": ["notice", "body", "pattern", "unconscious", "aware"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "Notice how you say you're fine, but your body language shows tension",
+        "There's something your unconscious is protecting you from"
+      ]
+    },
+    {
+      "id": "integration",
+      "name": "Integration",
+      "definition": "Help reconcile contradictory parts of self",
+      "approaches": ["psychodynamic"],
+      "pattern_keywords": ["both", "and", "contradiction", "part", "integrate", "whole"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "Both can be true: you love them AND they hurt you",
+        "There are different parts of you with different needs"
+      ]
+    },
+    {
+      "id": "genogram",
+      "name": "Genogram",
+      "definition": "Map family relationships/patterns",
+      "approaches": ["systemic"],
+      "pattern_keywords": ["family", "draw", "map", "pattern", "relationship", "tree"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "Let's draw your family and see the patterns",
+        "Walk me through your family relationships"
+      ]
+    },
+    {
+      "id": "circular_questioning",
+      "name": "Circular Questioning",
+      "definition": "Ask how others perceive the student/situation",
+      "approaches": ["systemic"],
+      "pattern_keywords": ["think", "mom", "dad", "perspective", "would", "perceive"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "How do you think your mom sees this?",
+        "What would your sister say about that?"
+      ]
+    },
+    {
+      "id": "relationship_pattern",
+      "name": "Relationship Pattern",
+      "definition": "Identify repeating interaction cycles",
+      "approaches": ["systemic"],
+      "pattern_keywords": ["pattern", "cycle", "repeat", "happens", "all", "relationships"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "In all your relationships, what's the pattern?",
+        "I notice a cycle that keeps repeating"
+      ]
+    },
+    {
+      "id": "boundary_exploration",
+      "name": "Boundary Exploration",
+      "definition": "Examine where student ends, other begins",
+      "approaches": ["systemic"],
+      "pattern_keywords": ["responsibility", "boundary", "yours", "theirs", "separate"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "What's your responsibility vs. their responsibility?",
+        "Where do you draw the line with them?"
+      ]
+    },
+    {
+      "id": "reframing",
+      "name": "Reframing",
+      "definition": "Offer alternative lens on relationship",
+      "approaches": ["systemic"],
+      "pattern_keywords": ["instead", "if", "what if", "different", "another way"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "Instead of her rejecting you, what if she's protecting herself?",
+        "What if this is their way of caring, even if it doesn't feel like it?"
+      ]
+    },
+    {
+      "id": "both_and_thinking",
+      "name": "Both-And Thinking",
+      "definition": "Hold complexity (not either/or)",
+      "approaches": ["systemic"],
+      "pattern_keywords": ["both", "and", "can", "also", "true"],
+      "anti_patterns": ["either", "or"],
+      "nlp_features": {},
+      "examples": [
+        "You can be angry at them AND understand their perspective",
+        "Both things are true at the same time"
+      ]
+    },
+    {
+      "id": "stakeholder_perspective",
+      "name": "Stakeholder Perspective",
+      "definition": "Explore what others need/want",
+      "approaches": ["systemic"],
+      "pattern_keywords": ["want", "need", "think he", "perspective", "him", "her"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "What do you think he needed from that situation?",
+        "What was important to them in that moment?"
+      ]
+    },
+    {
+      "id": "relational_shift",
+      "name": "Relational Shift",
+      "definition": "Identify changes in how relationships work",
+      "approaches": ["systemic"],
+      "pattern_keywords": ["different", "usually", "change", "shift", "different than"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "That's different than how you two usually relate",
+        "I notice a shift in how you interact with them"
+      ]
+    },
+    {
+      "id": "unconditional_positive_regard",
+      "name": "Unconditional Positive Regard",
+      "definition": "Show acceptance without judgment",
+      "approaches": ["humanistic"],
+      "pattern_keywords": ["here", "you", "matter", "accept", "okay"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "(Therapist's tone conveys: I'm here for you no matter what)"
+      ]
+    },
+    {
+      "id": "congruence",
+      "name": "Congruence",
+      "definition": "Be genuine, not clinical/distant",
+      "approaches": ["humanistic"],
+      "pattern_keywords": ["real", "genuine", "honest", "actually", "truly"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "(Express real feelings appropriately, not mechanical responses)"
+      ]
+    },
+    {
+      "id": "phenomenology",
+      "name": "Phenomenology",
+      "definition": "Explore student's subjective inner world",
+      "approaches": ["humanistic"],
+      "pattern_keywords": ["like", "experience", "perspective", "feel", "you"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "What does that experience feel like from your perspective?",
+        "Tell me about your inner world right now"
+      ]
+    },
+    {
+      "id": "self_actualization_support",
+      "name": "Self-Actualization Support",
+      "definition": "Help student move toward potential",
+      "approaches": ["humanistic"],
+      "pattern_keywords": ["fuller", "potential", "become", "growth", "authentic"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "What would be the fuller version of you?",
+        "What does it take to become who you want to be?"
+      ]
+    },
+    {
+      "id": "existential_exploration",
+      "name": "Existential Exploration",
+      "definition": "Question meaning, freedom, responsibility",
+      "approaches": ["humanistic"],
+      "pattern_keywords": ["mean", "meaning", "responsibility", "freedom", "choice", "who"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "What does this mean about who you want to be?",
+        "How do you feel about your freedom and choices here?"
+      ]
+    },
+    {
+      "id": "authenticity_invitation",
+      "name": "Authenticity Invitation",
+      "definition": "Encourage honest expression",
+      "approaches": ["humanistic"],
+      "pattern_keywords": ["really", "honestly", "true", "authentic", "say"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "What do you really want to say?",
+        "I'd like to hear your authentic response"
+      ]
+    },
+    {
+      "id": "acceptance_work",
+      "name": "Acceptance Work",
+      "definition": "Build tolerance for what can't change",
+      "approaches": ["humanistic"],
+      "pattern_keywords": ["accept", "part", "story", "live with", "peace"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "What would it mean to accept this as part of your story?",
+        "How do we make peace with what we can't change?"
+      ]
+    },
+    {
+      "id": "present_moment",
+      "name": "Present Moment",
+      "definition": "Focus on here-and-now experience",
+      "approaches": ["humanistic", "emdr"],
+      "pattern_keywords": ["now", "right now", "present", "here", "notice"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "What are you noticing right now?",
+        "Let's stay with what's happening in this moment"
+      ]
+    },
+    {
+      "id": "bilateral_stimulation_cue",
+      "name": "Bilateral Stimulation Cue",
+      "definition": "Reference to rhythm/pacing as dual attention",
+      "approaches": ["emdr"],
+      "pattern_keywords": ["breathing", "rhythm", "pace", "dual", "attention"],
+      "anti_patterns": [],
+      "nlp_features": {},
+      "examples": [
+        "As you think about that, notice your breathing rhythm",
+        "Feel your feet on the ground as we explore this"
+      ]
+    }
+  ],
+  "metadata": {
+    "total_skills": 40,
+    "version": "0.1.0",
+    "created_date": "2026-08-09",
+    "approaches": ["bdt", "psychodynamic", "humanistic", "systemic", "emdr"]
+  }
+}
