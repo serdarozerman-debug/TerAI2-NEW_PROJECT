@@ -58,4 +58,5 @@ export const {
   fetchAnalysisFailure,
   clearAnalysis,
 } = analysisSlice.actions
+export type { AnalysisState }
 export default analysisSlice.reducer

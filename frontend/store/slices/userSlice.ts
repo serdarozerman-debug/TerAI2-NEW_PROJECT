@@ -54,4 +54,5 @@ const userSlice = createSlice({
 })
 
 export const { loginStart, loginSuccess, loginFailure, logout, updateUser } = userSlice.actions
+export type { UserState }
 export default userSlice.reducer

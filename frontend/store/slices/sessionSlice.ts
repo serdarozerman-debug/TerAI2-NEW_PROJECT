@@ -74,4 +74,5 @@ export const {
   updateSessionStatus,
   endSession,
 } = sessionSlice.actions
+export type { SessionState }
 export default sessionSlice.reducer
