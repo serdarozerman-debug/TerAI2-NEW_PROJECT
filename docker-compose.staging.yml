@@ -1,0 +1,110 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER:-terai2_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-terai2_password}
+      POSTGRES_DB: ${DB_NAME:-terai2_staging}
+    volumes:
+      - postgres_staging_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-terai2_user}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - terai2-staging
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-staging_redis_pass}
+    volumes:
+      - redis_staging_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - terai2-staging
+    restart: unless-stopped
+
+  frontend:
+    image: ghcr.io/serdarozerman-debug/terai2-new_project/terai2-frontend:develop
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: ${FRONTEND_API_URL:-https://staging-api.terai2.example.com}
+      NODE_ENV: production
+    depends_on:
+      - backend
+    networks:
+      - terai2-staging
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  backend:
+    image: ghcr.io/serdarozerman-debug/terai2-new_project/terai2-backend:develop
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${DB_USER:-terai2_user}:${DB_PASSWORD:-terai2_password}@postgres:5432/${DB_NAME:-terai2_staging}
+      REDIS_URL: redis://:${REDIS_PASSWORD:-staging_redis_pass}@redis:6379/0
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      ENVIRONMENT: staging
+      LLM_API_KEY: ${LLM_API_KEY}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4-turbo}
+      TTS_API_KEY: ${TTS_API_KEY}
+      WHISPER_API_KEY: ${WHISPER_API_KEY}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://staging.terai2.example.com,https://staging-api.terai2.example.com}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - terai2-staging
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  nginx:
+    image: nginx:1.25-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/staging.conf:/etc/nginx/nginx.conf:ro
+      - ./certs/staging:/etc/nginx/certs:ro
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - terai2-staging
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  postgres_staging_data:
+    driver: local
+  redis_staging_data:
+    driver: local
+
+networks:
+  terai2-staging:
+    driver: bridge
